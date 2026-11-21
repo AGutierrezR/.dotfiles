@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+org_dir=~/org/
+
+# Use note name as the session name
+tmux_session_name='Org'
+
+cd "$org_dir" || exit
+
+# Check if a tmux session with the note name already exists
+if ! tmux has-session -t="$tmux_session_name" 2>/dev/null; then
+  tmux new-session -d -s "$tmux_session_name" "nvim"
+fi
+
+# Switch to the tmux session with the note name
+tmux switch-client -t "$tmux_session_name"
