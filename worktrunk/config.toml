@@ -3,3 +3,7 @@ worktree-path = "~/worktrees/{{ repo }}/{{ branch | sanitize }}"
 
 [list]
 columns = ["branch", "status", "path"]
+
+[switch.picker]
+preview = false                   # Show the preview panel on open (Alt-p toggles)
+
